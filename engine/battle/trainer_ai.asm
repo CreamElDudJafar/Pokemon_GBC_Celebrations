@@ -494,7 +494,7 @@ AIMoveChoiceModification3:
 	ld a, [wEnemyMoveType]
 	ld d, a
 	ld hl, wEnemyMonMoves  ; enemy moves
-	ld bc, NUM_MOVES + 1
+	ld b, NUM_MOVES + 1
 	ld c, $0
 .loopMoves
 	dec b
@@ -633,8 +633,6 @@ AIMoveChoiceModification4:
 .preferMoveEvenMore
 	dec [hl]
 	jr .preferMove
-.done
-	ret
 
 Modifier4PreferredMoves:
 	db SLEEP_EFFECT
@@ -778,29 +776,29 @@ ErikaAI:
 	ret nc
 	jp AIUseHyperPotion
 
-;KogaAI:
-;	cp 25 percent + 1
-;	ret nc
-;	ld a, 5
-;	call AICheckIfHPBelowFraction
-;	ret nc
-;	jp AIUseHyperPotion
+KogaAI:
+	cp 25 percent + 1
+	ret nc
+	ld a, 5
+	call AICheckIfHPBelowFraction
+	ret nc
+	jp AIUseHyperPotion
 
-;BlaineAI:
-;	cp 25 percent + 1
-;	ret nc
-;	ld a, 5
-;	call AICheckIfHPBelowFraction
-;	ret nc
-;	jp AIUseHyperPotion
+BlaineAI:
+	cp 25 percent + 1
+	ret nc
+	ld a, 5
+	call AICheckIfHPBelowFraction
+	ret nc
+	jp AIUseHyperPotion
 
-;SabrinaAI:
-;	cp 25 percent + 1
-;	ret nc
-;	ld a, 5
-;	call AICheckIfHPBelowFraction
-;	ret nc
-;	jp AIUseHyperPotion
+SabrinaAI:
+	cp 25 percent + 1
+	ret nc
+	ld a, 5
+	call AICheckIfHPBelowFraction
+	ret nc
+	jp AIUseHyperPotion
 
 Rival2AI:
 	cp 13 percent - 1
@@ -1090,20 +1088,6 @@ AIUseGuardSpec:
 ;	set 2, [hl]
 ;	ld a, DIRE_HIT
 ;	jp AIPrintItemUse
-
-; PureRGBnote: ADDED: if enemy HP is below a 1/[wUnusedC000], store 1 in wUnusedC000.
-AICheckIfHPBelowFractionStore::
-	ld a, [wUnusedC000]
-	call AICheckIfHPBelowFraction
-	jr c, .below
-
-	xor a
-	jr .done
-.below
-	ld a, 1
-.done
-	ld [wUnusedC000], a 
-	ret
 
 AICheckIfHPBelowFractionWrapped:
 	push hl
