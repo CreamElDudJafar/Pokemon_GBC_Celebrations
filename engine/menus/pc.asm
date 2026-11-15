@@ -21,7 +21,7 @@ PCMainMenu:
 	jr nz, .next ;if not 2 menu items (not counting log off) (2 occurs before you get the pokedex)
 	ld a, [wCurrentMenuItem]
 	and a
-	jp z, BillsPC    ;if current menu item id is 0, it's bills pc
+	jr z, BillsPC    ;if current menu item id is 0, it's bills pc
 	cp 1
 	jr z, .playersPC ;if current menu item id is 1, it's players pc
 	jp LogOff        ;otherwise, it's 2, and you're logging off
@@ -33,27 +33,27 @@ PCMainMenu:
 	jr nz, .next2
 	ld a, [wCurrentMenuItem]
 	and a
-	jp z, BillsPC    ;if current menu item id is 0, it's bills pc
+	jr z, BillsPC    ;if current menu item id is 0, it's bills pc
 	cp 1
 	jr z, .playersPC ;if current menu item id is 1, it's players pc
 	cp 2
-	jp z, OaksPC     ;if current menu item id is 2, it's oaks pc
+	jr z, OaksPC     ;if current menu item id is 2, it's oaks pc
 	cp 3
-	jp z, PrinterPC     ;if current menu item id is 3, it's the GB_PRINTER
+	jr z, PrinterPC     ;if current menu item id is 3, it's the GB_PRINTER
 	jp LogOff        ;otherwise you're logging off
 .next2
 	ld a, [wCurrentMenuItem]
 	and a
-	jp z, BillsPC    ;if current menu item id is 0, it's bills pc
+	jr z, BillsPC    ;if current menu item id is 0, it's bills pc
 	cp 1
 	jr z, .playersPC ;if current menu item id is 1, it's players pc
 	cp 2
-	jp z, OaksPC     ;if current menu item id is 2, it's oaks pc
+	jr z, OaksPC     ;if current menu item id is 2, it's oaks pc
 	cp 3
-	jp z, PKMNLeague ;if current menu item id is 3, it's pkmnleague
+	jr z, PKMNLeague ;if current menu item id is 3, it's pkmnleague
 	cp 4
-	jp z, PrinterPC     ;if current menu item id is 4, it's the GB_PRINTER
-	jp LogOff        ;otherwise you're logging off
+	jr z, PrinterPC     ;if current menu item id is 4, it's the GB_PRINTER
+	jr LogOff        ;otherwise you're logging off
 
 .playersPC
 	ld hl, wFlags_0xcd60
